@@ -1,0 +1,2116 @@
+{
+  "config": {
+    "titulo": "Detector acústico selectivo de frecuencias",
+    "kicker": "Electrónica análoga · Taller IV",
+    "sub": "Micrófono electret → preamplificador (TL074) → filtro pasa-banda de 2 kHz → rectificador de precisión → detector promedio → comparador LM393 con histéresis → LED. Montaje en dos protoboards con ±9 V.",
+    "columnas": 54,
+    "huecoRiel0": 6,
+    "tableros": 2,
+    "rieles": [
+      {
+        "T-": "−9 V",
+        "T+": "GND",
+        "B-": "GND",
+        "B+": "+9 V"
+      },
+      {
+        "T-": "GND",
+        "T+": "+9 V",
+        "B-": "GND",
+        "B+": "+9 V"
+      }
+    ],
+    "fuente": {
+      "paso": 13,
+      "lcd": [
+        [
+          "CH1 9.00V",
+          "lím 0.03A"
+        ],
+        [
+          "CH2 9.00V",
+          "lím 0.03A"
+        ]
+      ],
+      "bornes": [
+        {
+          "riel": "T-",
+          "txt": "CH2 −",
+          "color": "blue"
+        },
+        {
+          "riel": "T+",
+          "txt": "COM",
+          "color": "black"
+        },
+        {
+          "riel": "B+",
+          "txt": "CH1 +",
+          "color": "red"
+        }
+      ]
+    },
+    "salidas": {
+      "paso": 4,
+      "items": [
+        {
+          "c": 7,
+          "txt": "MIC − (carcasa)"
+        },
+        {
+          "c": 13,
+          "txt": "MIC + (señal)"
+        }
+      ]
+    },
+    "entradas": null,
+    "leyenda": [
+      [
+        "red",
+        "Rojo: +9 V"
+      ],
+      [
+        "black",
+        "Negro: GND"
+      ],
+      [
+        "blue",
+        "Azul: −9 V"
+      ],
+      [
+        "yellow",
+        "Amarillo: señal analógica"
+      ],
+      [
+        "green",
+        "Verde: umbral y salida del comparador"
+      ],
+      [
+        "white",
+        "Blanco: cursor de P1"
+      ]
+    ],
+    "notaTitulo": "Para la sustentación",
+    "tituloCorto": "Detector acústico selectivo",
+    "externos": {
+      "MIC1:+": [
+        13,
+        "f"
+      ],
+      "MIC1:-": [
+        7,
+        "T+"
+      ],
+      "B1:+": [
+        1,
+        "B+"
+      ],
+      "B1:-": [
+        1,
+        "T+"
+      ],
+      "B2:+": [
+        1,
+        "T+"
+      ],
+      "B2:-": [
+        1,
+        "T-"
+      ]
+    },
+    "prueba": {
+      "lecturas": [
+        [
+          "TP2 (pico)",
+          "tp2"
+        ],
+        [
+          "ENV",
+          "env"
+        ],
+        [
+          "LED D3",
+          "led"
+        ]
+      ],
+      "chips": [
+        "D3"
+      ],
+      "estados": [
+        {
+          "id": "sil",
+          "boton": "Silencio",
+          "lecturas": {
+            "tp2": "≈ 0 V",
+            "env": "≈ 0,09 V",
+            "led": "apagado"
+          },
+          "encendidos": [],
+          "activos": [
+            "U1",
+            "C5",
+            "U2"
+          ],
+          "texto": "Sin sonido, ENV queda en el nivel que le da R11 (≈ 0,09 V), por debajo de REF: la salida del comparador está en alto y Q1 no conduce."
+        },
+        {
+          "id": "f0",
+          "boton": "Tono de 2,05 kHz",
+          "lecturas": {
+            "tp2": "1,0 V",
+            "env": "≈ 0,40 V",
+            "led": "≈ 6,8 mA"
+          },
+          "encendidos": [
+            "D3"
+          ],
+          "luces": [
+            "D3"
+          ],
+          "activos": [
+            "U1",
+            "C5",
+            "U2",
+            "Q1",
+            "D3"
+          ],
+          "texto": "El tono dentro de la banda pasa por el filtro casi sin atenuarse: ENV sube sobre REF, OUT baja a ≈ 0 V y Q1 enciende el LED."
+        },
+        {
+          "id": "f1",
+          "boton": "Tono de 1 kHz",
+          "lecturas": {
+            "tp2": "0,16 V",
+            "env": "≈ 0,14 V",
+            "led": "apagado"
+          },
+          "encendidos": [],
+          "activos": [
+            "U1",
+            "C5",
+            "U2"
+          ],
+          "texto": "Con la misma amplitud en TP1, el filtro atenúa 1 kHz a un 15 %: ENV queda por debajo de REF y el LED no se enciende."
+        }
+      ],
+      "nota": "Valores calculados con f0 = 2051,67 Hz, Q = 3,996 y ENV = 0,9901·A/π + 0,0891 V, para P2 ajustado a REF ≈ 0,25 V (el valor depende de cómo gires P2). No son mediciones.",
+      "alerta": "<b>Nunca</b> conectes la fuente con los electrolíticos o el 2N3906 al revés: se calientan y pueden dañarse."
+    }
+  },
+  "parts": [
+    {
+      "id": "sM9",
+      "step": 13,
+      "type": "wire",
+      "pts": [
+        {
+          "fuente": "T-"
+        },
+        [
+          1,
+          "T-"
+        ]
+      ],
+      "color": "blue",
+      "net": "-9V",
+      "info": "Borne negativo del canal 2: lleva −9 V al riel superior exterior."
+    },
+    {
+      "id": "sG",
+      "step": 13,
+      "type": "wire",
+      "pts": [
+        {
+          "fuente": "T+"
+        },
+        [
+          1,
+          "T+"
+        ]
+      ],
+      "color": "black",
+      "net": "GND",
+      "info": "Borne COM (unión de los dos canales): es GND, la referencia de todo el circuito."
+    },
+    {
+      "id": "sP9",
+      "step": 13,
+      "type": "wire",
+      "pts": [
+        {
+          "fuente": "B+"
+        },
+        [
+          1,
+          "B+"
+        ]
+      ],
+      "color": "red",
+      "net": "+9V",
+      "info": "Borne positivo del canal 1: lleva +9 V al riel inferior exterior."
+    },
+    {
+      "id": "gB",
+      "step": 2,
+      "type": "wire",
+      "pts": [
+        [
+          2,
+          "T+"
+        ],
+        [
+          2,
+          "B-"
+        ]
+      ],
+      "color": "black",
+      "net": "GND",
+      "info": "Une el riel GND de arriba con el de abajo: en una protoboard los dos no vienen unidos."
+    },
+    {
+      "id": "C6",
+      "step": 2,
+      "type": "elec",
+      "pos": [
+        31,
+        "B+"
+      ],
+      "neg": [
+        32,
+        "B-"
+      ],
+      "ref": "C6",
+      "val": "47 µF",
+      "v": "25 V",
+      "r": 10,
+      "nets": {
+        "pos": "+9V",
+        "neg": "GND"
+      },
+      "info": "Condensador de reserva del riel +9 V. Franja (−) hacia el riel GND."
+    },
+    {
+      "id": "C7",
+      "step": 2,
+      "type": "elec",
+      "pos": [
+        31,
+        "T+"
+      ],
+      "neg": [
+        32,
+        "T-"
+      ],
+      "ref": "C7",
+      "val": "47 µF",
+      "v": "25 V",
+      "r": 10,
+      "nets": {
+        "pos": "GND",
+        "neg": "-9V"
+      },
+      "info": "Condensador de reserva del riel −9 V. Su positivo va al riel GND (el más positivo) y su negativo al riel −9 V."
+    },
+    {
+      "id": "U1",
+      "step": 3,
+      "type": "dip",
+      "c": 24,
+      "n": 14,
+      "ref": "U1",
+      "val": "TL074CN",
+      "nets": [
+        "TP1",
+        "FBA",
+        "INA",
+        "+9V",
+        "GND",
+        "FBB",
+        "TP2",
+        "Z",
+        "Y",
+        "GND",
+        "-9V",
+        "TP3",
+        "TP4",
+        "TP4"
+      ],
+      "info": "TL074: cuatro amplificadores operacionales en un encapsulado. U1A = preamplificador, U1B = filtro pasa-banda, U1C = rectificador de precisión, U1D = seguidor."
+    },
+    {
+      "id": "w27a",
+      "step": 3,
+      "type": "wire",
+      "pts": [
+        [
+          27,
+          "a"
+        ],
+        [
+          27,
+          "T-"
+        ]
+      ],
+      "color": "blue",
+      "net": "-9V",
+      "info": "Pata 11 (V−) del TL074 al riel −9 V."
+    },
+    {
+      "id": "w28a",
+      "step": 3,
+      "type": "wire",
+      "pts": [
+        [
+          28,
+          "a"
+        ],
+        [
+          28,
+          "T+"
+        ]
+      ],
+      "color": "black",
+      "net": "GND",
+      "info": "Pata 10 (entrada + de U1C) a GND."
+    },
+    {
+      "id": "w27j",
+      "step": 3,
+      "type": "wire",
+      "pts": [
+        [
+          27,
+          "j"
+        ],
+        [
+          27,
+          "B+"
+        ]
+      ],
+      "color": "red",
+      "net": "+9V",
+      "info": "Pata 4 (V+) del TL074 al riel +9 V."
+    },
+    {
+      "id": "w28j",
+      "step": 3,
+      "type": "wire",
+      "pts": [
+        [
+          28,
+          "j"
+        ],
+        [
+          28,
+          "B-"
+        ]
+      ],
+      "color": "black",
+      "net": "GND",
+      "info": "Pata 5 (entrada + de U1B) a GND."
+    },
+    {
+      "id": "C8",
+      "step": 3,
+      "type": "cap",
+      "a": [
+        25,
+        "B+"
+      ],
+      "b": [
+        26,
+        "B-"
+      ],
+      "ref": "C8",
+      "code": "104",
+      "estilo": "ceramico",
+      "nets": [
+        "+9V",
+        "GND"
+      ],
+      "info": "Desacople de 100 nF del lado +9 V del TL074, pegado a las patas 4 y 5."
+    },
+    {
+      "id": "C9",
+      "step": 3,
+      "type": "cap",
+      "a": [
+        25,
+        "T+"
+      ],
+      "b": [
+        26,
+        "T-"
+      ],
+      "ref": "C9",
+      "code": "104",
+      "estilo": "ceramico",
+      "nets": [
+        "GND",
+        "-9V"
+      ],
+      "info": "Desacople de 100 nF del lado −9 V del TL074, pegado a las patas 10 y 11."
+    },
+    {
+      "id": "wP5",
+      "step": 4,
+      "type": "wire",
+      "pts": [
+        [
+          5,
+          "j"
+        ],
+        [
+          5,
+          "B+"
+        ]
+      ],
+      "color": "red",
+      "net": "+9V",
+      "info": "Lleva +9 V a la columna 5, de donde sale R0."
+    },
+    {
+      "id": "R0",
+      "step": 4,
+      "type": "res",
+      "a": [
+        5,
+        "g"
+      ],
+      "b": [
+        9,
+        "g"
+      ],
+      "ref": "R0",
+      "ohm": "100 Ω",
+      "bands": [
+        "brown",
+        "black",
+        "black",
+        "black",
+        "brown"
+      ],
+      "nets": [
+        "+9V",
+        "VMIC"
+      ],
+      "info": "R0 y C0 forman un filtro RC (≈ 34 Hz) que limpia la alimentación de la cápsula (nodo VMIC)."
+    },
+    {
+      "id": "C0",
+      "step": 4,
+      "type": "elec",
+      "pos": [
+        9,
+        "i"
+      ],
+      "neg": [
+        11,
+        "i"
+      ],
+      "ref": "C0",
+      "val": "47 µF",
+      "v": "25 V",
+      "r": 11,
+      "nets": {
+        "pos": "VMIC",
+        "neg": "GND"
+      },
+      "info": "Electrolítico de desacople de VMIC: + en la columna 9, − en la 11 (GND)."
+    },
+    {
+      "id": "wG11",
+      "step": 4,
+      "type": "wire",
+      "pts": [
+        [
+          11,
+          "j"
+        ],
+        [
+          11,
+          "B-"
+        ]
+      ],
+      "color": "black",
+      "net": "GND",
+      "info": "GND para el negativo de C0."
+    },
+    {
+      "id": "R1",
+      "step": 4,
+      "type": "res",
+      "a": [
+        9,
+        "h"
+      ],
+      "b": [
+        13,
+        "h"
+      ],
+      "ref": "R1",
+      "ohm": "4,7 kΩ",
+      "bands": [
+        "yellow",
+        "violet",
+        "black",
+        "brown",
+        "brown"
+      ],
+      "nets": [
+        "VMIC",
+        "M"
+      ],
+      "info": "R1 polariza el JFET interno de la cápsula: con ≈ 0,5 mA deja ≈ 6,6 V en el nodo M."
+    },
+    {
+      "id": "wmicN",
+      "step": 4,
+      "type": "wire",
+      "pts": [
+        {
+          "sal": 7
+        },
+        [
+          7,
+          "T+"
+        ]
+      ],
+      "color": "black",
+      "net": "GND",
+      "info": "Terminal negativo de la cápsula (carcasa) directo al riel GND. Baja por una columna libre."
+    },
+    {
+      "id": "wmicP",
+      "step": 4,
+      "type": "wire",
+      "pts": [
+        {
+          "sal": 13
+        },
+        [
+          13,
+          "f"
+        ]
+      ],
+      "color": "yellow",
+      "net": "M",
+      "info": "Terminal positivo de la cápsula hacia el nodo M (columna 13, mitad inferior)."
+    },
+    {
+      "id": "C1",
+      "step": 5,
+      "type": "cap",
+      "a": [
+        13,
+        "g"
+      ],
+      "b": [
+        18,
+        "g"
+      ],
+      "ref": "C1",
+      "code": "104",
+      "estilo": "ceramico",
+      "nets": [
+        "M",
+        "INA"
+      ],
+      "info": "C1 bloquea la componente continua de la cápsula y deja pasar el audio (corte ≈ 16 Hz con R2)."
+    },
+    {
+      "id": "wG14",
+      "step": 5,
+      "type": "wire",
+      "pts": [
+        [
+          14,
+          "j"
+        ],
+        [
+          14,
+          "B-"
+        ]
+      ],
+      "color": "black",
+      "net": "GND",
+      "info": "GND para R2."
+    },
+    {
+      "id": "R2",
+      "step": 5,
+      "type": "res",
+      "a": [
+        14,
+        "h"
+      ],
+      "b": [
+        18,
+        "h"
+      ],
+      "ref": "R2",
+      "ohm": "100 kΩ",
+      "bands": [
+        "brown",
+        "black",
+        "black",
+        "orange",
+        "brown"
+      ],
+      "nets": [
+        "GND",
+        "INA"
+      ],
+      "info": "R2 da el camino de continua de la entrada no inversora (pata 3) hacia GND."
+    },
+    {
+      "id": "wINA",
+      "step": 5,
+      "type": "wire",
+      "pts": [
+        [
+          18,
+          "j"
+        ],
+        [
+          26,
+          "j"
+        ]
+      ],
+      "color": "yellow",
+      "net": "INA",
+      "info": "Lleva la entrada no inversora (pata 3) hasta la columna 18, donde se unen C1 y R2."
+    },
+    {
+      "id": "bTP1",
+      "step": 5,
+      "type": "wire",
+      "pts": [
+        [
+          15,
+          "e"
+        ],
+        [
+          15,
+          "f"
+        ]
+      ],
+      "color": "yellow",
+      "net": "TP1",
+      "info": "Cruza la canaleta: TP1 (salida del preamplificador) existe también arriba, en la columna 15, junto al potenciómetro."
+    },
+    {
+      "id": "wTP1L",
+      "step": 5,
+      "type": "wire",
+      "pts": [
+        [
+          15,
+          "i"
+        ],
+        [
+          24,
+          "i"
+        ]
+      ],
+      "color": "yellow",
+      "net": "TP1",
+      "info": "Lleva la salida del preamplificador (pata 1, TP1) hasta la columna 15."
+    },
+    {
+      "id": "P1",
+      "step": 5,
+      "type": "pot",
+      "c": 15,
+      "r": "d",
+      "pins": [
+        "1",
+        "2",
+        "3"
+      ],
+      "ref": "P1",
+      "val": "100 kΩ lineal",
+      "nets": [
+        "GP",
+        "TP1",
+        "TP1"
+      ],
+      "info": "P1 es la ganancia ajustable: trabaja como resistencia variable (cursor unido a un extremo con un cable blanco)."
+    },
+    {
+      "id": "wW",
+      "step": 5,
+      "type": "wire",
+      "pts": [
+        [
+          15,
+          "b"
+        ],
+        [
+          16,
+          "b"
+        ]
+      ],
+      "color": "white",
+      "net": "TP1",
+      "info": "Une el cursor (pata 2) con el extremo (pata 3) de P1: así queda como resistencia variable."
+    },
+    {
+      "id": "R4",
+      "step": 5,
+      "type": "res",
+      "a": [
+        14,
+        "c"
+      ],
+      "b": [
+        21,
+        "c"
+      ],
+      "ref": "R4",
+      "ohm": "22 kΩ",
+      "bands": [
+        "red",
+        "red",
+        "black",
+        "red",
+        "brown"
+      ],
+      "nets": [
+        "GP",
+        "FBA"
+      ],
+      "info": "R4 + P1 forman la rama superior de la realimentación: Av = 1 + (R4 + P1)/R3."
+    },
+    {
+      "id": "R3",
+      "step": 5,
+      "type": "res",
+      "a": [
+        17,
+        "b"
+      ],
+      "b": [
+        21,
+        "b"
+      ],
+      "ref": "R3",
+      "ohm": "2,2 kΩ",
+      "bands": [
+        "red",
+        "red",
+        "black",
+        "brown",
+        "brown"
+      ],
+      "nets": [
+        "GA",
+        "FBA"
+      ],
+      "info": "R3 es la rama inferior de la realimentación; en serie con C2 deja la ganancia en continua igual a 1."
+    },
+    {
+      "id": "C2",
+      "step": 5,
+      "type": "cap",
+      "a": [
+        17,
+        "e"
+      ],
+      "b": [
+        17,
+        "f"
+      ],
+      "ref": "C2",
+      "code": "105",
+      "estilo": "poliester",
+      "nets": [
+        "GA",
+        "GND"
+      ],
+      "info": "C2 (1 µF, película, sin polaridad) cruza la canaleta: su extremo de abajo es GND. Evita amplificar el offset de continua."
+    },
+    {
+      "id": "wG17",
+      "step": 5,
+      "type": "wire",
+      "pts": [
+        [
+          17,
+          "j"
+        ],
+        [
+          17,
+          "B-"
+        ]
+      ],
+      "color": "black",
+      "net": "GND",
+      "info": "GND para el extremo inferior de C2."
+    },
+    {
+      "id": "bFBA",
+      "step": 5,
+      "type": "wire",
+      "pts": [
+        [
+          21,
+          "e"
+        ],
+        [
+          21,
+          "f"
+        ]
+      ],
+      "color": "yellow",
+      "net": "FBA",
+      "info": "Cruza la canaleta: FBA (entrada inversora) existe también arriba, en la columna 21, donde están R3 y R4."
+    },
+    {
+      "id": "wFBA",
+      "step": 5,
+      "type": "wire",
+      "pts": [
+        [
+          21,
+          "g"
+        ],
+        [
+          25,
+          "g"
+        ]
+      ],
+      "color": "yellow",
+      "net": "FBA",
+      "info": "Lleva la entrada inversora (pata 2) hasta la columna 21."
+    },
+    {
+      "id": "wTP1R",
+      "step": 6,
+      "type": "wire",
+      "pts": [
+        [
+          24,
+          "h"
+        ],
+        [
+          34,
+          "h"
+        ]
+      ],
+      "color": "yellow",
+      "net": "TP1",
+      "info": "Lleva TP1 hasta la columna 34, donde empieza el filtro (R5)."
+    },
+    {
+      "id": "R5",
+      "step": 6,
+      "type": "res",
+      "a": [
+        34,
+        "g"
+      ],
+      "b": [
+        38,
+        "g"
+      ],
+      "ref": "R5",
+      "ohm": "33 kΩ",
+      "bands": [
+        "orange",
+        "orange",
+        "black",
+        "red",
+        "brown"
+      ],
+      "nets": [
+        "TP1",
+        "X"
+      ],
+      "info": "R5 es la resistencia de entrada del filtro; fija la ganancia G = R7/(2·R5)."
+    },
+    {
+      "id": "wX",
+      "step": 6,
+      "type": "wire",
+      "pts": [
+        [
+          38,
+          "h"
+        ],
+        [
+          39,
+          "h"
+        ]
+      ],
+      "color": "yellow",
+      "net": "X",
+      "info": "Une las columnas 38 y 39: las dos son el nodo X (hacen falta dos columnas para que quepan las cuatro patas)."
+    },
+    {
+      "id": "R6",
+      "step": 6,
+      "type": "res",
+      "a": [
+        39,
+        "g"
+      ],
+      "b": [
+        44,
+        "g"
+      ],
+      "ref": "R6",
+      "ohm": "1 kΩ",
+      "bands": [
+        "brown",
+        "black",
+        "black",
+        "brown",
+        "brown"
+      ],
+      "nets": [
+        "X",
+        "GND"
+      ],
+      "info": "R6 pone el nodo X a tierra: ajusta f0 sin cambiar el ancho de banda (valor ideal ≈ 1,03 kΩ)."
+    },
+    {
+      "id": "wG44",
+      "step": 6,
+      "type": "wire",
+      "pts": [
+        [
+          44,
+          "j"
+        ],
+        [
+          44,
+          "B-"
+        ]
+      ],
+      "color": "black",
+      "net": "GND",
+      "info": "GND para R6."
+    },
+    {
+      "id": "wFBB",
+      "step": 6,
+      "type": "wire",
+      "pts": [
+        [
+          29,
+          "j"
+        ],
+        [
+          42,
+          "j"
+        ]
+      ],
+      "color": "yellow",
+      "net": "FBB",
+      "info": "Lleva la entrada inversora de U1B (pata 6) hasta la columna 42."
+    },
+    {
+      "id": "wTP2a",
+      "step": 6,
+      "type": "wire",
+      "pts": [
+        [
+          30,
+          "i"
+        ],
+        [
+          32,
+          "i"
+        ]
+      ],
+      "color": "yellow",
+      "net": "TP2",
+      "info": "Lleva la salida del filtro (pata 7, TP2) hasta la columna 32."
+    },
+    {
+      "id": "wT2",
+      "step": 6,
+      "type": "wire",
+      "pts": [
+        [
+          32,
+          "g"
+        ],
+        [
+          33,
+          "g"
+        ]
+      ],
+      "color": "yellow",
+      "net": "TP2",
+      "info": "Une las columnas 32 y 33: las dos son TP2."
+    },
+    {
+      "id": "C4",
+      "step": 6,
+      "type": "cap",
+      "a": [
+        33,
+        "i"
+      ],
+      "b": [
+        38,
+        "i"
+      ],
+      "ref": "C4",
+      "code": "103",
+      "estilo": "poliester",
+      "nets": [
+        "TP2",
+        "X"
+      ],
+      "info": "C4 (10 nF) realimenta la salida hacia X; debe valer lo mismo que C3."
+    },
+    {
+      "id": "C3",
+      "step": 6,
+      "type": "cap",
+      "a": [
+        39,
+        "i"
+      ],
+      "b": [
+        42,
+        "i"
+      ],
+      "ref": "C3",
+      "code": "103",
+      "estilo": "poliester",
+      "nets": [
+        "X",
+        "FBB"
+      ],
+      "info": "C3 (10 nF) entre X y la entrada inversora; con C4 define el ancho de banda."
+    },
+    {
+      "id": "R7",
+      "step": 6,
+      "type": "res",
+      "a": [
+        33,
+        "f"
+      ],
+      "b": [
+        42,
+        "f"
+      ],
+      "ref": "R7",
+      "ohm": "62 kΩ",
+      "bands": [
+        "blue",
+        "red",
+        "black",
+        "red",
+        "brown"
+      ],
+      "nets": [
+        "TP2",
+        "FBB"
+      ],
+      "info": "R7 fija Q ≈ 4 (Q = ω0·R7·C/2) y la ganancia pico G = R7/(2·R5) ≈ 0,94."
+    },
+    {
+      "id": "R8",
+      "step": 7,
+      "type": "res",
+      "a": [
+        32,
+        "e"
+      ],
+      "b": [
+        32,
+        "f"
+      ],
+      "ref": "R8",
+      "ohm": "10 kΩ",
+      "bands": [
+        "brown",
+        "black",
+        "black",
+        "red",
+        "brown"
+      ],
+      "nets": [
+        "Y",
+        "TP2"
+      ],
+      "info": "R8 cruza la canaleta: su extremo de abajo toma TP2 (salida del filtro) y el de arriba llega a la entrada inversora Y del rectificador."
+    },
+    {
+      "id": "wY",
+      "step": 7,
+      "type": "wire",
+      "pts": [
+        [
+          29,
+          "a"
+        ],
+        [
+          32,
+          "a"
+        ]
+      ],
+      "color": "yellow",
+      "net": "Y",
+      "info": "Lleva la entrada inversora de U1C (pata 9, nodo Y) hasta la columna 32."
+    },
+    {
+      "id": "wY2",
+      "step": 7,
+      "type": "wire",
+      "pts": [
+        [
+          32,
+          "d"
+        ],
+        [
+          33,
+          "d"
+        ]
+      ],
+      "color": "yellow",
+      "net": "Y",
+      "info": "Une las columnas 32 y 33: las dos son el nodo Y."
+    },
+    {
+      "id": "wZ",
+      "step": 7,
+      "type": "wire",
+      "pts": [
+        [
+          30,
+          "c"
+        ],
+        [
+          37,
+          "c"
+        ]
+      ],
+      "color": "yellow",
+      "net": "Z",
+      "info": "Lleva la salida de U1C (pata 8, nodo Z) hasta la columna 37."
+    },
+    {
+      "id": "wTP3",
+      "step": 7,
+      "type": "wire",
+      "pts": [
+        [
+          26,
+          "b"
+        ],
+        [
+          41,
+          "b"
+        ]
+      ],
+      "color": "yellow",
+      "net": "TP3",
+      "info": "Lleva la entrada de U1D (pata 12, nodo TP3) hasta la columna 41."
+    },
+    {
+      "id": "D2",
+      "step": 7,
+      "type": "diode",
+      "an": [
+        33,
+        "a"
+      ],
+      "ka": [
+        37,
+        "a"
+      ],
+      "ref": "D2",
+      "val": "1N4148",
+      "nets": {
+        "an": "Y",
+        "ka": "Z"
+      },
+      "info": "D2: ánodo en Y, cátodo en Z. Conduce cuando TP2 es positivo; evita que U1C se sature."
+    },
+    {
+      "id": "D1",
+      "step": 7,
+      "type": "diode",
+      "an": [
+        37,
+        "d"
+      ],
+      "ka": [
+        41,
+        "d"
+      ],
+      "ref": "D1",
+      "val": "1N4148",
+      "nets": {
+        "an": "Z",
+        "ka": "TP3"
+      },
+      "info": "D1: ánodo en Z, cátodo en TP3. Conduce cuando TP2 es negativo y entrega el semiciclo rectificado."
+    },
+    {
+      "id": "R9",
+      "step": 7,
+      "type": "res",
+      "a": [
+        33,
+        "e"
+      ],
+      "b": [
+        41,
+        "e"
+      ],
+      "ref": "R9",
+      "ohm": "10 kΩ",
+      "bands": [
+        "brown",
+        "black",
+        "black",
+        "red",
+        "brown"
+      ],
+      "nets": [
+        "Y",
+        "TP3"
+      ],
+      "info": "R9 cierra la realimentación del rectificador: ganancia R9/R8 = 1."
+    },
+    {
+      "id": "wTP4t",
+      "step": 8,
+      "type": "wire",
+      "pts": [
+        [
+          24,
+          "b"
+        ],
+        [
+          25,
+          "b"
+        ]
+      ],
+      "color": "yellow",
+      "net": "TP4",
+      "info": "Une las patas 14 y 13 de U1D: el seguidor tiene la salida unida a la entrada inversora."
+    },
+    {
+      "id": "wTP4",
+      "step": 8,
+      "type": "wire",
+      "pts": [
+        [
+          3,
+          "a"
+        ],
+        [
+          24,
+          "a"
+        ]
+      ],
+      "color": "yellow",
+      "net": "TP4",
+      "info": "Lleva TP4 (salida del seguidor) hasta la columna 3, que baja a la protoboard 2."
+    },
+    {
+      "id": "lTP4",
+      "step": 8,
+      "type": "wire",
+      "pts": [
+        [
+          3,
+          "b"
+        ],
+        [
+          3,
+          "a",
+          2
+        ]
+      ],
+      "color": "yellow",
+      "net": "TP4",
+      "info": "TP4 pasa a la protoboard 2. La columna 3 no se usa por debajo, así que el cable baja sin tocar nada."
+    },
+    {
+      "id": "lG",
+      "step": 8,
+      "type": "wire",
+      "pts": [
+        [
+          49,
+          "B-"
+        ],
+        [
+          49,
+          "T-",
+          2
+        ]
+      ],
+      "color": "black",
+      "net": "GND",
+      "info": "GND común entre las dos protoboards."
+    },
+    {
+      "id": "lP",
+      "step": 8,
+      "type": "wire",
+      "pts": [
+        [
+          50,
+          "B+"
+        ],
+        [
+          50,
+          "T+",
+          2
+        ]
+      ],
+      "color": "red",
+      "net": "+9V",
+      "info": "+9 V para la protoboard 2."
+    },
+    {
+      "id": "gG2",
+      "step": 9,
+      "type": "wire",
+      "pts": [
+        [
+          2,
+          "T-",
+          2
+        ],
+        [
+          2,
+          "B-",
+          2
+        ]
+      ],
+      "color": "black",
+      "net": "GND",
+      "info": "Une los rieles GND de arriba y abajo de la protoboard 2."
+    },
+    {
+      "id": "gP2",
+      "step": 9,
+      "type": "wire",
+      "pts": [
+        [
+          1,
+          "T+",
+          2
+        ],
+        [
+          1,
+          "B+",
+          2
+        ]
+      ],
+      "color": "red",
+      "net": "+9V",
+      "info": "Une los rieles +9 V de arriba y abajo de la protoboard 2."
+    },
+    {
+      "id": "U2",
+      "step": 9,
+      "type": "dip",
+      "c": 22,
+      "n": 8,
+      "ref": "U2",
+      "val": "LM393P",
+      "nets": [
+        "OUT",
+        "ENV",
+        "REF",
+        "GND",
+        "GND",
+        "REFMAX",
+        "NC",
+        "+9V"
+      ],
+      "info": "LM393: dos comparadores de colector abierto. Solo se usa el A; el B queda con entradas definidas (pata 5 a GND, pata 6 a REFMAX).",
+      "tab": 2
+    },
+    {
+      "id": "w22a",
+      "step": 9,
+      "type": "wire",
+      "pts": [
+        [
+          22,
+          "a",
+          2
+        ],
+        [
+          22,
+          "T+",
+          2
+        ]
+      ],
+      "color": "red",
+      "net": "+9V",
+      "info": "Pata 8 (V+) del LM393 a +9 V."
+    },
+    {
+      "id": "w25a",
+      "step": 9,
+      "type": "wire",
+      "pts": [
+        [
+          25,
+          "a",
+          2
+        ],
+        [
+          25,
+          "T-",
+          2
+        ]
+      ],
+      "color": "black",
+      "net": "GND",
+      "info": "Pata 5 (entrada + del comparador B) a GND."
+    },
+    {
+      "id": "w25j",
+      "step": 9,
+      "type": "wire",
+      "pts": [
+        [
+          25,
+          "j",
+          2
+        ],
+        [
+          25,
+          "B-",
+          2
+        ]
+      ],
+      "color": "black",
+      "net": "GND",
+      "info": "Pata 4 (GND) del LM393."
+    },
+    {
+      "id": "C10",
+      "step": 9,
+      "type": "cap",
+      "a": [
+        20,
+        "T+",
+        2
+      ],
+      "b": [
+        21,
+        "T-",
+        2
+      ],
+      "ref": "C10",
+      "code": "104",
+      "estilo": "ceramico",
+      "nets": [
+        "+9V",
+        "GND"
+      ],
+      "info": "Desacople de 100 nF del LM393, junto a sus patas de alimentación."
+    },
+    {
+      "id": "R10",
+      "step": 10,
+      "type": "res",
+      "a": [
+        3,
+        "c",
+        2
+      ],
+      "b": [
+        7,
+        "c",
+        2
+      ],
+      "ref": "R10",
+      "ohm": "10 kΩ",
+      "bands": [
+        "brown",
+        "black",
+        "black",
+        "red",
+        "brown"
+      ],
+      "nets": [
+        "TP4",
+        "ENV"
+      ],
+      "info": "R10 y C5 promedian la señal rectificada (τ = R·C ≈ 99 ms)."
+    },
+    {
+      "id": "C5",
+      "step": 10,
+      "type": "elec",
+      "pos": [
+        7,
+        "b",
+        2
+      ],
+      "neg": [
+        11,
+        "b",
+        2
+      ],
+      "ref": "C5",
+      "val": "10 µF",
+      "v": "25 V",
+      "r": 9,
+      "nets": {
+        "pos": "ENV",
+        "neg": "GND"
+      },
+      "info": "C5 guarda el valor medio. + en la columna 7 (ENV), − en la 11 (GND)."
+    },
+    {
+      "id": "wG11b",
+      "step": 10,
+      "type": "wire",
+      "pts": [
+        [
+          11,
+          "a",
+          2
+        ],
+        [
+          11,
+          "T-",
+          2
+        ]
+      ],
+      "color": "black",
+      "net": "GND",
+      "info": "GND para el negativo de C5."
+    },
+    {
+      "id": "R11",
+      "step": 10,
+      "type": "res",
+      "a": [
+        7,
+        "d",
+        2
+      ],
+      "b": [
+        13,
+        "d",
+        2
+      ],
+      "ref": "R11",
+      "ohm": "1 MΩ",
+      "bands": [
+        "brown",
+        "black",
+        "black",
+        "yellow",
+        "brown"
+      ],
+      "nets": [
+        "ENV",
+        "+9V"
+      ],
+      "info": "R11 sube ENV ≈ 0,09 V para que el LM393 trabaje dentro de su rango de entrada aunque el TL074 tenga offset."
+    },
+    {
+      "id": "wP13",
+      "step": 10,
+      "type": "wire",
+      "pts": [
+        [
+          13,
+          "a",
+          2
+        ],
+        [
+          13,
+          "T+",
+          2
+        ]
+      ],
+      "color": "red",
+      "net": "+9V",
+      "info": "+9 V para R11."
+    },
+    {
+      "id": "bENV",
+      "step": 10,
+      "type": "wire",
+      "pts": [
+        [
+          7,
+          "e",
+          2
+        ],
+        [
+          7,
+          "f",
+          2
+        ]
+      ],
+      "color": "yellow",
+      "net": "ENV",
+      "info": "Cruza la canaleta: ENV pasa a la mitad de abajo."
+    },
+    {
+      "id": "wENV",
+      "step": 10,
+      "type": "wire",
+      "pts": [
+        [
+          7,
+          "j",
+          2
+        ],
+        [
+          23,
+          "j",
+          2
+        ]
+      ],
+      "color": "yellow",
+      "net": "ENV",
+      "info": "Lleva ENV a la pata 2 del LM393 (entrada inversora)."
+    },
+    {
+      "id": "wRM",
+      "step": 11,
+      "type": "wire",
+      "pts": [
+        [
+          24,
+          "d",
+          2
+        ],
+        [
+          32,
+          "d",
+          2
+        ]
+      ],
+      "color": "green",
+      "net": "REFMAX",
+      "info": "Lleva REFMAX (pata 6 del LM393) hasta la columna 32."
+    },
+    {
+      "id": "R12",
+      "step": 11,
+      "type": "res",
+      "a": [
+        32,
+        "c",
+        2
+      ],
+      "b": [
+        32,
+        "T+",
+        2
+      ],
+      "ref": "R12",
+      "ohm": "82 kΩ",
+      "bands": [
+        "gray",
+        "red",
+        "black",
+        "red",
+        "brown"
+      ],
+      "nets": [
+        "REFMAX",
+        "+9V"
+      ],
+      "info": "R12 fija el máximo del divisor: 9 V · 10 k / 92 k ≈ 0,98 V."
+    },
+    {
+      "id": "P2",
+      "step": 11,
+      "type": "pot",
+      "c": 33,
+      "r": "e",
+      "pins": [
+        "1",
+        "2",
+        "3"
+      ],
+      "ref": "P2",
+      "val": "10 kΩ lineal",
+      "nets": [
+        "REFMAX",
+        "W",
+        "GND"
+      ],
+      "info": "P2 ajusta el umbral de disparo: extremos en REFMAX y GND, cursor (pata 2) hacia R13.",
+      "tab": 2
+    },
+    {
+      "id": "wG34",
+      "step": 11,
+      "type": "wire",
+      "pts": [
+        [
+          34,
+          "a",
+          2
+        ],
+        [
+          34,
+          "T-",
+          2
+        ]
+      ],
+      "color": "black",
+      "net": "GND",
+      "info": "GND para el extremo bajo de P2."
+    },
+    {
+      "id": "R13",
+      "step": 11,
+      "type": "res",
+      "a": [
+        33,
+        "c",
+        2
+      ],
+      "b": [
+        38,
+        "c",
+        2
+      ],
+      "ref": "R13",
+      "ohm": "10 kΩ",
+      "bands": [
+        "brown",
+        "black",
+        "black",
+        "red",
+        "brown"
+      ],
+      "nets": [
+        "W",
+        "REF"
+      ],
+      "info": "R13 une el cursor de P2 con la entrada no inversora del comparador."
+    },
+    {
+      "id": "bREF",
+      "step": 11,
+      "type": "wire",
+      "pts": [
+        [
+          38,
+          "e",
+          2
+        ],
+        [
+          38,
+          "f",
+          2
+        ]
+      ],
+      "color": "green",
+      "net": "REF",
+      "info": "Cruza la canaleta: REF existe también arriba, en la columna 38, donde llega R13."
+    },
+    {
+      "id": "wREF",
+      "step": 11,
+      "type": "wire",
+      "pts": [
+        [
+          24,
+          "i",
+          2
+        ],
+        [
+          38,
+          "i",
+          2
+        ]
+      ],
+      "color": "green",
+      "net": "REF",
+      "info": "Lleva REF (pata 3 del LM393) hasta la columna 38."
+    },
+    {
+      "id": "R14",
+      "step": 11,
+      "type": "res",
+      "a": [
+        38,
+        "h",
+        2
+      ],
+      "b": [
+        42,
+        "h",
+        2
+      ],
+      "ref": "R14",
+      "ohm": "4,7 MΩ",
+      "bands": [
+        "yellow",
+        "violet",
+        "black",
+        "yellow",
+        "brown"
+      ],
+      "nets": [
+        "REF",
+        "OUT"
+      ],
+      "info": "R14 es la realimentación positiva: crea dos umbrales (histéresis de 19 a 35 mV)."
+    },
+    {
+      "id": "wOUT",
+      "step": 12,
+      "type": "wire",
+      "pts": [
+        [
+          22,
+          "g",
+          2
+        ],
+        [
+          42,
+          "g",
+          2
+        ]
+      ],
+      "color": "green",
+      "net": "OUT",
+      "info": "Lleva la salida del comparador (pata 1) hasta la columna 42."
+    },
+    {
+      "id": "R15",
+      "step": 12,
+      "type": "res",
+      "a": [
+        42,
+        "i",
+        2
+      ],
+      "b": [
+        46,
+        "i",
+        2
+      ],
+      "ref": "R15",
+      "ohm": "10 kΩ",
+      "bands": [
+        "brown",
+        "black",
+        "black",
+        "red",
+        "brown"
+      ],
+      "nets": [
+        "OUT",
+        "+9V"
+      ],
+      "info": "R15 es el pull-up obligatorio de la salida de colector abierto del LM393."
+    },
+    {
+      "id": "wP46",
+      "step": 12,
+      "type": "wire",
+      "pts": [
+        [
+          46,
+          "j",
+          2
+        ],
+        [
+          46,
+          "B+",
+          2
+        ]
+      ],
+      "color": "red",
+      "net": "+9V",
+      "info": "+9 V para R15 y para el emisor de Q1."
+    },
+    {
+      "id": "Q1",
+      "step": 12,
+      "type": "to92",
+      "c": 47,
+      "r": "g",
+      "flat": 1,
+      "pins": [
+        "E",
+        "B",
+        "C"
+      ],
+      "ref": "Q1",
+      "val": "2N3906",
+      "nets": [
+        "+9V",
+        "BASE",
+        "COL"
+      ],
+      "info": "Q1 (PNP) enciende el LED cuando el LM393 baja OUT a ≈ 0 V.",
+      "tab": 2
+    },
+    {
+      "id": "R16",
+      "step": 12,
+      "type": "res",
+      "a": [
+        42,
+        "f",
+        2
+      ],
+      "b": [
+        47,
+        "f",
+        2
+      ],
+      "ref": "R16",
+      "ohm": "10 kΩ",
+      "bands": [
+        "brown",
+        "black",
+        "black",
+        "red",
+        "brown"
+      ],
+      "nets": [
+        "OUT",
+        "BASE"
+      ],
+      "info": "R16 limita la corriente de base de Q1: (9 − 0,7 − 0,2)/10 k ≈ 0,81 mA."
+    },
+    {
+      "id": "R17",
+      "step": 12,
+      "type": "res",
+      "a": [
+        47,
+        "i",
+        2
+      ],
+      "b": [
+        51,
+        "i",
+        2
+      ],
+      "ref": "R17",
+      "ohm": "100 kΩ",
+      "bands": [
+        "brown",
+        "black",
+        "black",
+        "orange",
+        "brown"
+      ],
+      "nets": [
+        "BASE",
+        "+9V"
+      ],
+      "info": "R17 mantiene Q1 apagado cuando OUT está en alto."
+    },
+    {
+      "id": "wP51",
+      "step": 12,
+      "type": "wire",
+      "pts": [
+        [
+          51,
+          "j",
+          2
+        ],
+        [
+          51,
+          "B+",
+          2
+        ]
+      ],
+      "color": "red",
+      "net": "+9V",
+      "info": "+9 V para R17."
+    },
+    {
+      "id": "R18",
+      "step": 12,
+      "type": "res",
+      "a": [
+        48,
+        "h",
+        2
+      ],
+      "b": [
+        52,
+        "h",
+        2
+      ],
+      "ref": "R18",
+      "ohm": "1 kΩ",
+      "bands": [
+        "brown",
+        "black",
+        "black",
+        "brown",
+        "brown"
+      ],
+      "nets": [
+        "COL",
+        "LEDA"
+      ],
+      "info": "R18 limita la corriente del LED: (9 − 0,2 − 2)/1 kΩ ≈ 6,8 mA."
+    },
+    {
+      "id": "D3",
+      "step": 12,
+      "type": "led",
+      "an": [
+        52,
+        "g",
+        2
+      ],
+      "ka": [
+        53,
+        "g",
+        2
+      ],
+      "ref": "D3",
+      "val": "LED rojo",
+      "color": "red",
+      "d": 5,
+      "vf": "≈ 2 V",
+      "i": "6,8 mA",
+      "nets": {
+        "an": "LEDA",
+        "ka": "GND"
+      },
+      "info": "LED de alerta: pata larga (ánodo) en la columna 52, lado plano (cátodo) en la 53."
+    },
+    {
+      "id": "wG53",
+      "step": 12,
+      "type": "wire",
+      "pts": [
+        [
+          53,
+          "j",
+          2
+        ],
+        [
+          53,
+          "B-",
+          2
+        ]
+      ],
+      "color": "black",
+      "net": "GND",
+      "info": "Cátodo del LED a GND."
+    }
+  ]
+}

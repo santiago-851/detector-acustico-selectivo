@@ -197,3 +197,17 @@ y conexiones verificadas.
 - Ejecutar npm run build después de cambios relevantes.
 - Ejecutar npm run lint cuando esté disponible.
 - No realizar commits ni push sin solicitud del usuario.
+
+## Decisiones aprobadas del Explorador del circuito
+
+- Consultar `docs/implementation/arquitectura-explorador.md` antes de implementar el explorador. Contiene el análisis, la arquitectura aprobada, las condiciones de validación y las medidas pendientes.
+- Utilizar arquitectura híbrida: Blender y Python generan una biblioteca paramétrica GLB; Three.js y React Three Fiber colocan y controlan sus instancias desde un modelo JSON común. Todo debe publicarse como recursos estáticos en GitHub Pages.
+- Conservar los originales de `docs/references/claude-artifact/` y `data/`. Normalizar tipos, unidades, referencias, pines y alias; derivar y validar la conectividad sin mantener dos autoridades editadas manualmente.
+- Calcular la conectividad desde terminales, puentes y contactos internos de las protoboards. Definir los segmentos reales de los rieles. El análisis coherente con rieles continuos no sustituye la comprobación física.
+- Mantener separados el diseño eléctrico, la distribución del artefacto y la geometría física verificada. Las 54 columnas del dibujo no deben asumirse como dimensiones del montaje fotografiado.
+- Conservar identificadores estables para piezas, cables y conexiones externas en las cuatro vistas: esquemático, protoboard 2D, protoboard 3D y fotografías. Utilizar BB1/BB2 como identificadores internos de las placas, sin confundirlos con P1/P2.
+- U1A–U1D son subunidades de U1; U2A/U2B son subunidades de U2. Relacionar encapsulado, subunidad y pines, sin duplicar integrados físicos.
+- Compartir selección, redes, controles y los 14 pasos entre vistas. El LED debe ser una salida del modelo matemático, considerando amplitud, frecuencia, ganancia, umbral, histéresis y dinámica temporal.
+- Preservar las funciones interactivas del artefacto mediante una adaptación alimentada desde los datos comunes. Los escenarios predefinidos del original son ilustrativos y no constituyen una simulación continua.
+- Confirmar dimensiones, orientaciones, agujeros, recorridos, fabricante de componentes y continuidad antes de presentar el modelo como réplica físicamente verificada.
+- Implementar en fases independientes. La fase 1.1 refina la interfaz actual y documenta estas decisiones; no implementa todavía el explorador ni el modelo 3D y no modifica los datos originales.

@@ -1,0 +1,168 @@
+[
+  {
+    "t": "Orienta las protoboards",
+    "body": "El circuito se reparte en <b>dos protoboards</b> puestas una debajo de la otra. La <b>protoboard 1</b> lleva la alimentación, el micrófono y las cuatro etapas del TL074 (preamplificador, filtro, rectificador y seguidor). La <b>protoboard 2</b> lleva el promedio RC, el comparador LM393, el umbral y el LED. Los huecos se nombran con la protoboard delante: <code>P2·22e</code> es la columna 22, fila e, de la protoboard 2.<ul><li>Protoboard 1: riel superior exterior = <b>−9 V</b> (azul), superior interior = <b>GND</b>, inferior interior = <b>GND</b>, inferior exterior = <b>+9 V</b>.</li><li>Protoboard 2: rieles superior e inferior de GND y +9 V, como se ve en las etiquetas.</li><li>Cada columna de las filas <code>a–e</code> es un nodo, y cada columna de las filas <code>f–j</code> es otro: la canaleta los separa.</li></ul><p>Los rieles de arriba y de abajo no vienen unidos: se unen con cables. En las columnas 6, 12, 18… los rieles no tienen hueco, y por ellas pasan los cables que no deben tocarlos.</p>",
+    "why": "El TL074 reparte sus 14 pines entre cuatro etapas distintas y el LM393 hace de comparador con salida de colector abierto. Dividir por bloques deja pasar solo cuatro cables entre protoboards: TP4, GND y +9 V."
+  },
+  {
+    "t": "Rieles y condensadores de reserva",
+    "body": "<p>Une los dos rieles GND de la protoboard 1 y pon los dos electrolíticos de reserva.</p><ul><li><b>C6</b> 47 µF: <b>+</b> en <code>P1·31</code> (riel +9 V), franja <b>−</b> en <code>P1·32</code> (riel GND)</li><li><b>C7</b> 47 µF: <b>+</b> en <code>P1·31</code> (riel GND), franja <b>−</b> en <code>P1·32</code> (riel −9 V)</li></ul><ul><li>Cable <b>negro</b> (GND): <code>P1·2</code> (riel GND) → <code>P1·2</code> (riel GND)</li></ul>",
+    "pin": [
+      [
+        "elec",
+        "47µF 25V",
+        false,
+        "Franja = negativo"
+      ]
+    ],
+    "why": "Dos fuentes de ±9 V alimentan al TL074: GND es el punto medio. Los electrolíticos de 47 µF filtran variaciones lentas de cada riel."
+  },
+  {
+    "t": "TL074 y su alimentación",
+    "body": "<p>Coloca el TL074 a horcajadas sobre la canaleta, con la muesca a la izquierda, y aliméntalo.</p><ul><li><b>U1</b> TL074CN: muesca a la izquierda; pata 1 en <code>P1·24f</code> y pata 14 en <code>P1·24e</code></li><li><b>C8</b> código 104: <code>P1·25</code> (riel +9 V) y <code>P1·26</code> (riel GND)</li><li><b>C9</b> código 104: <code>P1·25</code> (riel GND) y <code>P1·26</code> (riel −9 V)</li></ul><ul><li>Cable <b>azul</b> (−9V): <code>P1·27a</code> → <code>P1·27</code> (riel −9 V)</li><li>Cable <b>negro</b> (GND): <code>P1·28a</code> → <code>P1·28</code> (riel GND)</li><li>Cable <b>rojo</b> (+9V): <code>P1·27j</code> → <code>P1·27</code> (riel +9 V)</li><li>Cable <b>negro</b> (GND): <code>P1·28j</code> → <code>P1·28</code> (riel GND)</li></ul>",
+    "pin": [
+      [
+        "dip",
+        14,
+        0,
+        "Pata 1 abajo a la izquierda, junto a la muesca"
+      ],
+      [
+        "cap",
+        "104",
+        false,
+        "104 = 100 nF, sin polaridad"
+      ]
+    ],
+    "why": "V+ (pata 4) va a +9 V y V− (pata 11) a −9 V. Las entradas no inversoras de U1B y U1C (patas 5 y 10) se llevan a GND. Los 100 nF van pegados a las patas de alimentación para absorber picos rápidos."
+  },
+  {
+    "t": "Polarización del micrófono",
+    "body": "<p>La cápsula electret CMA-4544PF-W se alimenta por R0 y R1 desde +9 V. Suelda dos cables a sus terminales y llévalos a la fila de bornes de arriba.</p><ul><li><b>R0</b> 100 Ω (marrón-negro-negro-negro-marrón): <code>P1·5g</code> y <code>P1·9g</code></li><li><b>C0</b> 47 µF: <b>+</b> en <code>P1·9i</code>, franja <b>−</b> en <code>P1·11i</code></li><li><b>R1</b> 4,7 kΩ (amarillo-violeta-negro-marrón-marrón): <code>P1·9h</code> y <code>P1·13h</code></li></ul><ul><li>Cable <b>rojo</b> (+9V): <code>P1·5j</code> → <code>P1·5</code> (riel +9 V)</li><li>Cable <b>negro</b> (GND): <code>P1·11j</code> → <code>P1·11</code> (riel GND)</li><li>Cable <b>negro</b> (GND): el borne del micrófono → <code>P1·7</code> (riel GND)</li><li>Cable <b>amarillo</b> (M): el borne del micrófono → <code>P1·13f</code></li></ul>",
+    "pin": [
+      [
+        "elec",
+        "47µF 25V",
+        false,
+        "Franja = negativo"
+      ]
+    ],
+    "why": "R0 (100 Ω) y C0 (47 µF) forman un filtro RC de ≈ 34 Hz sobre VMIC. R1 (4,7 kΩ) da ≈ 0,5 mA al JFET de la cápsula, que deja ≈ 6,6 V en M. La terminal de la carcasa es el negativo."
+  },
+  {
+    "t": "Preamplificador U1A",
+    "body": "<p>Entrada con C1 y R2, y realimentación con P1, R4, R3 y C2. La ganancia se ajusta con P1.</p><ul><li><b>C1</b> código 104: <code>P1·13g</code> y <code>P1·18g</code></li><li><b>R2</b> 100 kΩ (marrón-negro-negro-naranja-marrón): <code>P1·14h</code> y <code>P1·18h</code></li><li><b>P1</b> 100 kΩ lineal: patas 1-2-3 en <code>P1·14d</code>, <code>P1·15d</code> y <code>P1·16d</code></li><li><b>R4</b> 22 kΩ (rojo-rojo-negro-rojo-marrón): <code>P1·14c</code> y <code>P1·21c</code></li><li><b>R3</b> 2,2 kΩ (rojo-rojo-negro-marrón-marrón): <code>P1·17b</code> y <code>P1·21b</code></li><li><b>C2</b> código 105: <code>P1·17e</code> y <code>P1·17f</code></li></ul><ul><li>Cable <b>negro</b> (GND): <code>P1·14j</code> → <code>P1·14</code> (riel GND)</li><li>Cable <b>amarillo</b> (INA): <code>P1·18j</code> → <code>P1·26j</code></li><li>Cable <b>amarillo</b> (TP1): <code>P1·15e</code> → <code>P1·15f</code></li><li>Cable <b>amarillo</b> (TP1): <code>P1·15i</code> → <code>P1·24i</code></li><li>Cable <b>blanco</b> (TP1): <code>P1·15b</code> → <code>P1·16b</code></li><li>Cable <b>negro</b> (GND): <code>P1·17j</code> → <code>P1·17</code> (riel GND)</li><li>Cable <b>amarillo</b> (FBA): <code>P1·21e</code> → <code>P1·21f</code></li><li>Cable <b>amarillo</b> (FBA): <code>P1·21g</code> → <code>P1·25g</code></li></ul>",
+    "pin": [
+      [
+        "cap",
+        "104",
+        false,
+        "104 = 100 nF"
+      ],
+      [
+        "cap",
+        "105",
+        false,
+        "105 = 1 µF, película"
+      ]
+    ],
+    "why": "Av = 1 + (R4 + P1) / (R3 + 1/sC2) ≈ 11 a 56,5 según P1 (100 kΩ). C1 y R2 forman un pasa-altos de ≈ 16 Hz. C2 hace que la ganancia en DC sea 1 y no amplifica el offset."
+  },
+  {
+    "t": "Filtro pasa-banda U1B",
+    "body": "<p>Filtro de realimentación múltiple (MFB) centrado en 2 kHz. Las patas del TL074 se llevan con cables a las columnas libres.</p><ul><li><b>R5</b> 33 kΩ (naranja-naranja-negro-rojo-marrón): <code>P1·34g</code> y <code>P1·38g</code></li><li><b>R6</b> 1 kΩ (marrón-negro-negro-marrón-marrón): <code>P1·39g</code> y <code>P1·44g</code></li><li><b>C4</b> código 103: <code>P1·33i</code> y <code>P1·38i</code></li><li><b>C3</b> código 103: <code>P1·39i</code> y <code>P1·42i</code></li><li><b>R7</b> 62 kΩ (azul-rojo-negro-rojo-marrón): <code>P1·33f</code> y <code>P1·42f</code></li></ul><ul><li>Cable <b>amarillo</b> (TP1): <code>P1·24h</code> → <code>P1·34h</code></li><li>Cable <b>amarillo</b> (X): <code>P1·38h</code> → <code>P1·39h</code></li><li>Cable <b>negro</b> (GND): <code>P1·44j</code> → <code>P1·44</code> (riel GND)</li><li>Cable <b>amarillo</b> (FBB): <code>P1·29j</code> → <code>P1·42j</code></li><li>Cable <b>amarillo</b> (TP2): <code>P1·30i</code> → <code>P1·32i</code></li><li>Cable <b>amarillo</b> (TP2): <code>P1·32g</code> → <code>P1·33g</code></li></ul>",
+    "pin": [
+      [
+        "cap",
+        "103",
+        false,
+        "103 = 10 nF, poliéster"
+      ]
+    ],
+    "why": "f0 = 2051,67 Hz, Q = 3,996, G = 0,94 con R5 = 33 kΩ, R6 = 1 kΩ, R7 = 62 kΩ y C3 = C4 = 10 nF. El valor ideal de R6 es ≈ 1,03 kΩ: 1 kΩ comercial deja f0 casi igual."
+  },
+  {
+    "t": "Rectificador de precisión U1C",
+    "body": "<p>Rectificador inversor de dos diodos con ganancia 1.</p><ul><li><b>R8</b> 10 kΩ (marrón-negro-negro-rojo-marrón): <code>P1·32e</code> y <code>P1·32f</code></li><li><b>D2</b> 1N4148: ánodo en <code>P1·33a</code>, cátodo (franja o lado plano) en <code>P1·37a</code></li><li><b>D1</b> 1N4148: ánodo en <code>P1·37d</code>, cátodo (franja o lado plano) en <code>P1·41d</code></li><li><b>R9</b> 10 kΩ (marrón-negro-negro-rojo-marrón): <code>P1·33e</code> y <code>P1·41e</code></li></ul><ul><li>Cable <b>amarillo</b> (Y): <code>P1·29a</code> → <code>P1·32a</code></li><li>Cable <b>amarillo</b> (Y): <code>P1·32d</code> → <code>P1·33d</code></li><li>Cable <b>amarillo</b> (Z): <code>P1·30c</code> → <code>P1·37c</code></li><li>Cable <b>amarillo</b> (TP3): <code>P1·26b</code> → <code>P1·41b</code></li></ul>",
+    "pin": [
+      [
+        "diode",
+        0,
+        false,
+        "Franja = cátodo"
+      ]
+    ],
+    "why": "Para TP2 positivo conduce D2 y U1C se mantiene en su zona lineal; para TP2 negativo conduce D1 y entrega el semiciclo en TP3. La salida es la señal rectificada en media onda."
+  },
+  {
+    "t": "Seguidor y enlace a la protoboard 2",
+    "body": "<p>Une las patas 14 y 13 de U1D (seguidor) y baja TP4, GND y +9 V a la protoboard 2.</p><ul><li>Cable <b>amarillo</b> (TP4): <code>P1·24b</code> → <code>P1·25b</code></li><li>Cable <b>amarillo</b> (TP4): <code>P1·3a</code> → <code>P1·24a</code></li><li>Cable <b>amarillo</b> (TP4): <code>P1·3b</code> → <code>P2·3a</code></li><li>Cable <b>negro</b> (GND): <code>P1·49</code> (riel GND) → <code>P2·49</code> (riel GND)</li><li>Cable <b>rojo</b> (+9V): <code>P1·50</code> (riel +9 V) → <code>P2·50</code> (riel +9 V)</li></ul>",
+    "why": "U1D aísla el rectificador del detector RC para que el RC no le cargue la salida."
+  },
+  {
+    "t": "LM393 y su alimentación",
+    "body": "<p>Segunda protoboard: une sus rieles y coloca el LM393.</p><ul><li><b>U2</b> LM393P: muesca a la izquierda; pata 1 en <code>P2·22f</code> y pata 8 en <code>P2·22e</code></li><li><b>C10</b> código 104: <code>P2·20</code> (riel +9 V) y <code>P2·21</code> (riel GND)</li></ul><ul><li>Cable <b>negro</b> (GND): <code>P2·2</code> (riel GND) → <code>P2·2</code> (riel GND)</li><li>Cable <b>rojo</b> (+9V): <code>P2·1</code> (riel +9 V) → <code>P2·1</code> (riel +9 V)</li><li>Cable <b>rojo</b> (+9V): <code>P2·22a</code> → <code>P2·22</code> (riel +9 V)</li><li>Cable <b>negro</b> (GND): <code>P2·25a</code> → <code>P2·25</code> (riel GND)</li><li>Cable <b>negro</b> (GND): <code>P2·25j</code> → <code>P2·25</code> (riel GND)</li></ul>",
+    "pin": [
+      [
+        "dip",
+        8,
+        0,
+        "Pata 1 abajo a la izquierda, junto a la muesca"
+      ]
+    ],
+    "why": "El LM393 corre entre 0 y +9 V. Solo se usa el comparador A (patas 1, 2, 3); el B queda con la entrada + a GND y la − a REFMAX para que no oscile."
+  },
+  {
+    "t": "Detector de amplitud promedio",
+    "body": "<p>R10 y C5 promedian la señal rectificada; R11 sube ENV un poco.</p><ul><li><b>R10</b> 10 kΩ (marrón-negro-negro-rojo-marrón): <code>P2·3c</code> y <code>P2·7c</code></li><li><b>C5</b> 10 µF: <b>+</b> en <code>P2·7b</code>, franja <b>−</b> en <code>P2·11b</code></li><li><b>R11</b> 1 MΩ (marrón-negro-negro-amarillo-marrón): <code>P2·7d</code> y <code>P2·13d</code></li></ul><ul><li>Cable <b>negro</b> (GND): <code>P2·11a</code> → <code>P2·11</code> (riel GND)</li><li>Cable <b>rojo</b> (+9V): <code>P2·13a</code> → <code>P2·13</code> (riel +9 V)</li><li>Cable <b>amarillo</b> (ENV): <code>P2·7e</code> → <code>P2·7f</code></li><li>Cable <b>amarillo</b> (ENV): <code>P2·7j</code> → <code>P2·23j</code></li></ul>",
+    "pin": [
+      [
+        "elec",
+        "10µF 25V",
+        false,
+        "Franja = negativo"
+      ]
+    ],
+    "why": "τ = R10·C5 ≈ 99 ms. ENV ≈ 0,9901·A/π + 0,0891 V, donde A es el pico de TP2."
+  },
+  {
+    "t": "Umbral e histéresis",
+    "body": "<p>P2 fija el umbral REF y R14 le agrega histéresis.</p><ul><li><b>R12</b> 82 kΩ (gris-rojo-negro-rojo-marrón): <code>P2·32c</code> y <code>P2·32</code> (riel +9 V)</li><li><b>P2</b> 10 kΩ lineal: patas 1-2-3 en <code>P2·32e</code>, <code>P2·33e</code> y <code>P2·34e</code></li><li><b>R13</b> 10 kΩ (marrón-negro-negro-rojo-marrón): <code>P2·33c</code> y <code>P2·38c</code></li><li><b>R14</b> 4,7 MΩ (amarillo-violeta-negro-amarillo-marrón): <code>P2·38h</code> y <code>P2·42h</code></li></ul><ul><li>Cable <b>verde</b> (REFMAX): <code>P2·24d</code> → <code>P2·32d</code></li><li>Cable <b>negro</b> (GND): <code>P2·34a</code> → <code>P2·34</code> (riel GND)</li><li>Cable <b>verde</b> (REF): <code>P2·38e</code> → <code>P2·38f</code></li><li>Cable <b>verde</b> (REF): <code>P2·24i</code> → <code>P2·38i</code></li></ul>",
+    "why": "REFMAX = 9 V·10 k/92 k ≈ 0,98 V; REF va de 0 a 0,98 V con P2. R14 (4,7 MΩ) hace que el comparador tenga dos umbrales separados 19–35 mV, y así no parpadea."
+  },
+  {
+    "t": "Salida y LED",
+    "body": "<p>El LM393 maneja a Q1 (PNP), que enciende el LED.</p><ul><li><b>R15</b> 10 kΩ (marrón-negro-negro-rojo-marrón): <code>P2·42i</code> y <code>P2·46i</code></li><li><b>Q1</b> 2N3906: cara plana hacia ti; E, B y C en <code>P2·46g</code>, <code>P2·47g</code> y <code>P2·48g</code></li><li><b>R16</b> 10 kΩ (marrón-negro-negro-rojo-marrón): <code>P2·42f</code> y <code>P2·47f</code></li><li><b>R17</b> 100 kΩ (marrón-negro-negro-naranja-marrón): <code>P2·47i</code> y <code>P2·51i</code></li><li><b>R18</b> 1 kΩ (marrón-negro-negro-marrón-marrón): <code>P2·48h</code> y <code>P2·52h</code></li><li><b>D3</b> LED rojo: ánodo en <code>P2·52g</code>, cátodo (franja o lado plano) en <code>P2·53g</code></li></ul><ul><li>Cable <b>verde</b> (OUT): <code>P2·22g</code> → <code>P2·42g</code></li><li>Cable <b>rojo</b> (+9V): <code>P2·46j</code> → <code>P2·46</code> (riel +9 V)</li><li>Cable <b>rojo</b> (+9V): <code>P2·51j</code> → <code>P2·51</code> (riel +9 V)</li><li>Cable <b>negro</b> (GND): <code>P2·53j</code> → <code>P2·53</code> (riel GND)</li></ul>",
+    "pin": [
+      [
+        "to92",
+        [
+          "E",
+          "B",
+          "C"
+        ],
+        false,
+        "Cara plana hacia ti: E-B-C",
+        "2N3906"
+      ],
+      [
+        "led",
+        "red",
+        false,
+        "Pata larga = ánodo; lado plano = cátodo"
+      ]
+    ],
+    "why": "OUT baja a ≈ 0 V cuando ENV supera REF: Q1 conduce con IB ≈ 0,81 mA y el LED recibe ≈ 6,8 mA por R18 (1 kΩ). Comprueba la patilla de tu 2N3906 con la hoja del fabricante."
+  },
+  {
+    "t": "Fuente de ±9 V",
+    "body": "<p>Con la fuente <b>apagada</b>: ajusta los dos canales a 9 V con límite de corriente de 30 mA. Une CH1 − con CH2 + (COM) y conecta los tres bornes.</p><ul><li>Cable <b>azul</b> (−9V): borne de la fuente → <code>P1·1</code> (riel −9 V)</li><li>Cable <b>negro</b> (GND): borne de la fuente → <code>P1·1</code> (riel GND)</li><li>Cable <b>rojo</b> (+9V): borne de la fuente → <code>P1·1</code> (riel +9 V)</li></ul>",
+    "why": "El circuito consume del orden de 20 mA con el LED encendido (estimación, no medida); el límite de 30 mA protege los componentes si algo está mal armado."
+  },
+  {
+    "t": "Prueba",
+    "body": "<p>Revisa dos veces la orientación de los diodos, los electrolíticos, el LED y el 2N3906, y enciende la fuente. Los valores de abajo son <b>calculados</b>, no medidos.</p>",
+    "why": "Con P2 en REF ≈ 0,25 V, el 2,05 kHz hace pasar ENV de ≈ 0,09 V a ≈ 0,40 V y el LED se enciende; a 1 kHz, la ganancia del filtro cae a 0,15 y ENV solo sube a ≈ 0,14 V.",
+    "test": true
+  }
+]
